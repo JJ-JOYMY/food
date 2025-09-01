@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodieTH — เว็บอาหารตัวอย่าง</title>
+  <meta name="description" content="หน้าเว็บอาหารตัวอย่าง: เมนูฮิต สูตรอย่างย่อ โภชนาการ และฟอร์มสั่งซื้อ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827;        /* gray-900  */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200  */
+      --brand:#22c55e;       /* green-500 */
+      --brand-2:#14b8a6;     /* teal-500  */
+      --ring:#34d399;        /* emerald-400 */
+      --chip:#1f2937;        /* gray-800 */
+      --chip-br:#374151;     /* gray-700 */
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Prompt',system-ui,-apple-system,Segoe UI,Roboto; background:radial-gradient(1200px 600px at 10% -10%, #1e293b 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #0ea5e9 0%, transparent 50%),
+      radial-gradient(900px 600px at -10% 120%, #22c55e22 0%, transparent 50%), var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(15,23,42,.85) 0%, rgba(15,23,42,.6) 100%);
+      border-bottom:1px solid #1f2937;
+    }
+    .nav{display:flex; align-items:center; gap:16px; padding:12px 24px}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo .dot{width:12px;height:12px;border-radius:999px;background:conic-gradient(from 0deg,#22c55e,#14b8a6,#22c55e)}
+    .nav a{opacity:.9; text-decoration:none}
+    .nav a:hover{opacity:1}
+
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:32px 24px}
+    .hero h1{font-size:clamp(28px,4vw,48px); line-height:1.1; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .pill{display:inline-flex; gap:10px; align-items:center; padding:8px 12px; border:1px solid #1f2937; background:#0b1220; border-radius:999px; font-size:14px}
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px}
+    .btn{display:inline-flex; align-items:center; gap:10px; border-radius:14px; padding:12px 16px; border:1px solid #1f2937; background:#0b1220; cursor:pointer; text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); border-color:transparent; color:#052e16; font-weight:700}
+    .btn:focus{outline:none; box-shadow:0 0 0 3px #34d39955}
+
+    .hero .card{background:linear-gradient(180deg,#0b1220 0%, #0a1322 100%); border:1px solid #1f2937; border-radius:16px; padding:16px}
+
+    /* Chips */
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{padding:6px 10px; border-radius:999px; background:var(--chip); border:1px solid var(--chip-br); font-size:12px}
+
+    /* Grid cards */
+    .section{padding:8px 24px 40px}
+    .section h2{font-size:clamp(20px,2.6vw,30px); margin:0 0 10px}
+    .section p.lead{color:var(--muted); margin:0 0 22px}
+
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-12{grid-column: span 12}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .col-4{grid-column:span 6}
+      .col-6{grid-column:span 12}
+    }
+    @media (max-width: 620px){
+      .col-4{grid-column:span 12}
+    }
+    .card{
+      background:linear-gradient(180deg,#0c1423 0%, #0a1425 100%);
+      border:1px solid #1f2937; border-radius:16px; overflow:hidden
+    }
+    .card .cover{aspect-ratio: 16/10; background:linear-gradient(135deg,#0ea5e944,#22c55e33), radial-gradient(400px 200px at 30% 20%,#22c55e20,transparent 60%), #0b1220; display:flex; align-items:center; justify-content:center; font-size:48px}
+    .card .body{padding:14px 16px}
+    .tag{font-size:12px; opacity:.8}
+    .title{font-weight:600}
+    .desc{color:var(--muted); font-size:14px}
+
+    /* Table */
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+    thead th{background:#0b1220; color:#cbd5e1; text-align:left; padding:12px; border-bottom:1px solid #1f2937}
+    tbody td{padding:12px; border-bottom:1px dashed #1f2937}
+
+    /* Form */
+    .form{display:grid; gap:12px}
+    .input, select, textarea{background:#0b1220; border:1px solid #1f2937; color:var(--text); padding:10px 12px; border-radius:12px}
+    .input:focus, select:focus, textarea:focus{outline:none; box-shadow:0 0 0 3px #34d39944}
+
+    /* Footer */
+    footer{padding:24px; color:#94a3b8; border-top:1px solid #1f2937}
+
+    /* Utility */
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .sr-only{position:absolute; width:1px; height:1px; margin:-1px; border:0; padding:0; clip:rect(0 0 0 0); overflow:hidden}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="หลัก">
+      <div class="logo" aria-label="FoodieTH logo"><span class="dot" aria-hidden="true"></span> FoodieTH</div>
+      <div style="margin-left:auto" class="row">
+        <a href="#recipes">สูตร</a>
+        <a href="#menu">เมนู</a>
+        <a href="#nutrition">โภชนาการ</a>
+        <a href="#order">สั่งซื้อ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" id="home">
+    <div>
+      <span class="pill" role="note">🍜 เว็บตัวอย่างสำหรับอาหาร</span>
+      <h1>กินให้อร่อย <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">และดีต่อสุขภาพ</span></h1>
+      <p>รวมเมนูไทยยอดนิยม พร้อมสูตรอย่างย่อ ตารางโภชนาการ และฟอร์มสั่งซื้อจำลองในหน้าเดียว</p>
+      <div class="actions">
+        <a class="btn primary" href="#recipes">เริ่มดูสูตร</a>
+        <a class="btn" href="#menu" aria-label="ข้ามไปดูเมนู">ดูเมนูแนะนำ</a>
+      </div>
+      <div class="chips" style="margin-top:14px" aria-label="หมวดหมู่ยอดนิยม">
+        <span class="chip">เผ็ดน้อย</span>
+        <span class="chip">มังสวิรัติ</span>
+        <span class="chip">โปรตีนสูง</span>
+        <span class="chip">ทำง่าย</span>
+      </div>
+    </div>
+    <div class="card" aria-label="การค้นหาเมนู">
+      <div class="body">
+        <label for="search" class="title">🔎 ค้นหาเมนู</label>
+        <input id="search" class="input" placeholder="พิมพ์ชื่ออาหาร เช่น กะเพรา, ข้าวมันไก่" autocomplete="off" />
+        <div id="chips" class="row" aria-live="polite" style="margin-top:8px"></div>
+        <small class="desc">พิมพ์เพื่อกรองการ์ดเมนูด้านล่างแบบเรียลไทม์</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section class="section container" id="recipes">
+    <h2>สูตรอย่างย่อ</h2>
+    <p class="lead">วิธีทำ 3 เมนูฮิตแบบสั้น กระชับ</p>
+
+    <div class="grid" id="cards">
+      <!-- Card 1 -->
+      <article class="card col-4" data-name="ผัดกะเพรา" data-tags="เผ็ดน้อย ทำง่าย โปรตีนสูง">
+        <div class="cover" aria-label="ภาพเมนู">🌶️</div>
+        <div class="body">
+          <div class="row" style="justify-content:space-between">
+            <span class="tag">15 นาที</span>
+            <span class="tag">โปรตีน ~25g</span>
+          </div>
+          <h3 class="title">ผัดกะเพราไก่</h3>
+          <p class="desc">ผัดกระเทียมพริก ใส่ไก่ ปรุงซีอิ๊ว น้ำปลา น้ำตาล ใบกะเพรา ลงข้าวร้อน ๆ</p>
+          <div class="chips" aria-label="ป้ายกำกับ">
+            <span class="chip">เผ็ดน้อย</span><span class="chip">ทำง่าย</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card col-4" data-name="ต้มยำกุ้ง" data-tags="จัดจ้าน">
+        <div class="cover">🦐</div>
+        <div class="body">
+          <div class="row" style="justify-content:space-between">
+            <span class="tag">20 นาที</span>
+            <span class="tag">แคลฯ ~220</span>
+          </div>
+          <h3 class="title">ต้มยำกุ้ง</h3>
+          <p class="desc">ตะไคร้ ใบมะกรูด ข่า เห็ด น้ำพริกเผา นมสดเล็กน้อย ปรุงเปรี้ยวเค็มเผ็ด</p>
+          <div class="chips"><span class="chip">จัดจ้าน</span></div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card col-4" data-name="ข้าวมันไก่" data-tags="ทำง่าย เด็กชอบ">
+        <div class="cover">🍗</div>
+        <div class="body">
+          <div class="row" style="justify-content:space-between">
+            <span class="tag">45 นาที</span>
+            <span class="tag">ไขมัน ~12g</span>
+          </div>
+          <h3 class="title">ข้าวมันไก่</h3>
+          <p class="desc">ข้าวหุงกับมันไก่ น้ำซุปขิง กระเทียม ราดไก่ต้ม ซอสดำเต้าเจี้ยวหวานเค็ม</p>
+          <div class="chips"><span class="chip">ทำง่าย</span><span class="chip">เด็กชอบ</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MENU TABLE -->
+  <section class="section container" id="menu">
+    <h2>เมนูประจำวัน</h2>
+    <p class="lead">เลือกชุดคอมโบหรือสั่งแยกก็ได้</p>
+    <div class="card">
+      <div class="body">
+        <div class="row" style="justify-content:space-between; align-items:center">
+          <strong>ชุดคอมโบ</strong>
+          <div class="chips">
+            <span class="chip">ฟรีน้ำสมุนไพร</span>
+            <span class="chip">ลด 10%</span>
+          </div>
+        </div>
+        <table aria-label="ตารางเมนู">
+          <thead>
+            <tr>
+              <th>รายการ</th>
+              <th>รายละเอียด</th>
+              <th>พลังงาน (kcal)</th>
+              <th>ราคา (บาท)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ชุด A</td>
+              <td>ผัดกะเพรา + ไข่ดาว + ข้าวหอม</td>
+              <td>650</td>
+              <td>89</td>
+            </tr>
+            <tr>
+              <td>ชุด B</td>
+              <td>ต้มยำกุ้ง + ข้าว</td>
+              <td>520</td>
+              <td>99</td>
+            </tr>
+            <tr>
+              <td>ชุด C</td>
+              <td>ข้าวมันไก่ + ซุปไก่</td>
+              <td>780</td>
+              <td>95</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section class="section container" id="nutrition">
+    <h2>โภชนาการ (ต่อหนึ่งที่)</h2>
+    <p class="lead">สรุปสารอาหารหลัก: โปรตีน คาร์บ ไขมัน</p>
+    <div class="grid">
+      <div class="card col-6">
+        <div class="body">
+          <strong>ผัดกะเพราไก่</strong>
+          <table>
+            <tbody>
+              <tr><td>พลังงาน</td><td>~650 kcal</td></tr>
+              <tr><td>โปรตีน</td><td>~25 g</td></tr>
+              <tr><td>คาร์โบไฮเดรต</td><td>~80 g</td></tr>
+              <tr><td>ไขมัน</td><td>~20 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card col-6">
+        <div class="body">
+          <strong>ต้มยำกุ้ง</strong>
+          <table>
+            <tbody>
+              <tr><td>พลังงาน</td><td>~220 kcal</td></tr>
+              <tr><td>โปรตีน</td><td>~18 g</td></tr>
+              <tr><td>คาร์โบไฮเดรต</td><td>~12 g</td></tr>
+              <tr><td>ไขมัน</td><td>~8 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card col-6">
+        <div class="body">
+          <strong>ข้าวมันไก่</strong>
+          <table>
+            <tbody>
+              <tr><td>พลังงาน</td><td>~780 kcal</td></tr>
+              <tr><td>โปรตีน</td><td>~30 g</td></tr>
+              <tr><td>คาร์โบไฮเดรต</td><td>~95 g</td></tr>
+              <tr><td>ไขมัน</td><td>~22 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="section container" id="order">
+    <h2>สั่งซื้อจำลอง</h2>
+    <p class="lead">ฟอร์มทดลองเพื่อสาธิต HTML ฟอร์ม (ไม่ส่งข้อมูลจริง)</p>
+
+    <div class="grid">
+      <div class="card col-6">
+        <div class="body">
+          <form class="form" id="orderForm" novalidate>
+            <label>ชื่อ-สกุล
+              <input class="input" name="name" required placeholder="เช่น กานต์ สายชล" />
+            </label>
+            <label>เมนู
+              <select name="item" class="input" required>
+                <option value="">-- เลือกเมนู --</option>
+                <option>ผัดกะเพราไก่</option>
+                <option>ต้มยำกุ้ง</option>
+                <option>ข้าวมันไก่</option>
+              </select>
+            </label>
+            <label>หมายเหตุ
+              <textarea class="input" name="note" rows="3" placeholder="เผ็ดน้อย ไม่ใส่ผงชูรส ฯลฯ"></textarea>
+            </label>
+            <div class="row">
+              <button type="submit" class="btn primary">ส่งคำสั่งซื้อ</button>
+              <button type="reset" class="btn" aria-label="ล้างฟอร์ม">ล้าง</button>
+            </div>
+            <p id="formMsg" class="desc" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <div class="card col-6">
+        <div class="body">
+          <strong>ตัวอย่างคุณสมบัติ HTML ที่ใช้</strong>
+          <ul>
+            <li>Semantic elements: <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;table&gt;</code></li>
+            <li>Responsive grid ด้วย CSS Grid + media queries</li>
+            <li>ฟอร์มพร้อม <em>validation</em> แบบง่าย ๆ (JS)</li>
+            <li>ส่วนค้นหาแบบเรียลไทม์กรองการ์ดเมนู</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div class="row" style="justify-content:space-between; align-items:center">
+      <span>© 2025 FoodieTH</span>
+      <span>ทำด้วย ♥ HTML + CSS + JS</span>
+    </div>
+  </footer>
+
+  <script>
+    // ค้นหาเมนูแบบเรียลไทม์ + สร้างชิปคำค้น
+    const search = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('#cards article'));
+    const chipsWrap = document.getElementById('chips');
+
+    const renderChips = (terms) => {
+      chipsWrap.innerHTML = '';
+      terms.filter(Boolean).forEach(t => {
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.type = 'button';
+        chip.ariaLabel = `ตัวกรอง ${t}`;
+        chip.textContent = t;
+        chip.addEventListener('click', () => {
+          search.value = t; filter();
+        });
+        chipsWrap.appendChild(chip);
+      });
+    };
+
+    const filter = () => {
+      const q = search.value.trim().toLowerCase();
+      const terms = q.split(/\s+/);
+      renderChips(terms);
+      cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const tags = card.dataset.tags.toLowerCase();
+        const show = terms.every(t => !t || name.includes(t) || tags.includes(t));
+        card.style.display = show ? '' : 'none';
+      });
+    };
+    search.addEventListener('input', filter);
+
+    // ฟอร์มสั่งซื้อจำลอง
+    const form = document.getElementById('orderForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get('name')||'').trim();
+      const item = data.get('item');
+      if(!name){ msg.textContent = 'กรุณากรอกชื่อ-สกุล'; msg.style.color = 'var(--danger)'; return; }
+      if(!item){ msg.textContent = 'กรุณาเลือกเมนู'; msg.style.color = 'var(--danger)'; return; }
+      msg.style.color = 'var(--ring)';
+      msg.textContent = `รับคำสั่งซื้อแล้ว คุณ${name} • เมนู: ${item}`;
+      form.reset();
+      chipsWrap.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
